@@ -1,0 +1,508 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* =========================================
+   1. Theme Configuration
+   ========================================= */
+:root {
+  /* Main Colors */
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-highlight: rgba(255, 255, 255, 0.05);
+  
+  --primary-color: #00f2fe;
+  --secondary-color: #4facfe;
+  --text-main: #ffffff;
+  --text-secondary: #e0e0e0;
+  
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-main);
+  /* Animated Background */
+  background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a2e);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  min-height: 100vh;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =========================================
+   2. Navbar (Floating Glass)
+   ========================================= */
+.navbar {
+  position: sticky;
+  top: 20px;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 20px;
+}
+
+.nav-container {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  padding: 0.8rem 2rem;
+  border-radius: 50px; /* Pill shape */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  width: 90%;
+  max-width: 1000px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: white;
+  text-shadow: 0 0 10px rgba(79, 172, 254, 0.6);
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   3. Main Layout & Animations
+   ========================================= */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  flex: 1;
+}
+
+.fade-in {
+  animation: floatUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   4. User List Styles
+   ========================================= */
+.header-section {
+  text-align: center;
+  margin: 3rem 0;
+}
+
+.header-section h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 300;
+}
+
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); /* Grid Card Style */
+  gap: 20px;
+}
+
+/* --- Glass Card --- */
+.user-card-horizontal {
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex; /* Override flex for grid inside if needed, but structure matches JSX */
+  flex-direction: column; /* Stack content for grid look */
+}
+
+/* Hover Effect */
+.user-card-horizontal:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Accent Glow */
+.user-card-horizontal::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.user-card-horizontal:hover::before {
+  opacity: 1;
+}
+
+/* Adjust JSX structure via CSS to look good */
+.accent-bar {
+  height: 4px;
+  width: 30px;
+  background: #00f2fe;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.card-content-row {
+  display: flex;
+  flex-direction: column; /* Vertical layout inside card */
+  gap: 15px;
+}
+
+.row-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.avatar-small {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.user-card-horizontal h3 {
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+}
+
+.username-small {
+  color: #00f2fe;
+  font-size: 0.9rem;
+}
+
+.row-middle {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.row-right {
+  margin-top: auto;
+  align-self: flex-end;
+}
+
+.view-btn {
+  font-size: 0.85rem;
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.user-card-horizontal:hover .view-btn {
+  background: white;
+  color: #302b63;
+}
+
+/* =========================================
+   5. Detail Page Styles
+   ========================================= */
+.btn-back {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-bottom: 2rem;
+  transition: 0.3s;
+  font-size: 1rem;
+}
+
+.btn-back:hover {
+  background: white;
+  color: #1a1a2e;
+}
+
+.single-card-container {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 30px;
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+  box-shadow: var(--shadow-glass);
+}
+
+/* Header with creative shape */
+.card-header-bg {
+  height: 200px;
+  background: linear-gradient(to right, #b92b27, #1565c0); /* Vibrant Gradient */
+  position: relative;
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+.big-avatar {
+  width: 140px;
+  height: 140px;
+  background: #1a1a2e; /* Matches body dark tone */
+  border: 4px solid rgba(255,255,255,0.5);
+  border-radius: 50%;
+  position: absolute;
+  bottom: -70px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  color: white;
+  z-index: 10;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.card-body-content {
+  padding: 80px 40px 40px 40px;
+  text-align: center;
+}
+
+.detail-name {
+  font-size: 2.5rem;
+  margin-bottom: 5px;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.detail-username {
+  color: #4facfe;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+.status-tag {
+  background: linear-gradient(45deg, #11998e, #38ef7d);
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+  margin: 30px 0;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  text-align: left;
+}
+
+.detail-column {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 25px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.detail-column:hover {
+  background: rgba(0, 0, 0, 0.3);
+  transform: scale(1.02);
+}
+
+.detail-column h3 {
+  color: #4facfe;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+  border-left: 4px solid #4facfe;
+  padding-left: 10px;
+}
+
+.detail-column p {
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding-bottom: 5px;
+}
+
+.detail-column strong {
+  color: white;
+  display: inline-block;
+  width: 80px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .header-section h2 { font-size: 2rem; }
+  .user-grid { grid-template-columns: 1fr; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .card-body-content { padding: 80px 20px 20px 20px; }
+}
+/* ======================================================
+   🔥 EXTRA ADD-ONS: ลูกเล่นเสริมความเท่ (วางต่อท้ายไฟล์เดิม)
+   ====================================================== */
+
+/* 1. Cyber Grid Background (พื้นหลังลายตารางเคลื่อนไหว) */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: -1; /* ให้มันอยู่หลังสุด */
+  pointer-events: none;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+/* 2. Custom Neon Scrollbar (แถบเลื่อนด้านขวาสีสวยๆ) */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a; 
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00f2fe, #4facfe, #00f2fe);
+  border-radius: 10px;
+  border: 3px solid #0f172a; /* เว้นขอบให้ดูมีมิติ */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #fff, #00f2fe);
+}
+
+/* 3. Pulse Avatar Effect (เอฟเฟกต์คลื่นกระเพื่อมที่รูป Profile ใหญ่) */
+.big-avatar {
+  position: absolute; /* ต้องมั่นใจว่า class เดิมมี position แล้ว */
+  /* เพิ่ม Animation เข้าไป */
+  animation: pulse-glow 3s infinite;
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(0, 242, 254, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 242, 254, 0);
+  }
+}
+
+/* 4. Shine Button Effect (แสงวิบวับวิ่งผ่านปุ่ม) */
+.view-btn, .btn-back {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.view-btn::after, .btn-back::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.2), 
+    transparent
+  );
+  transition: 0.5s;
+  z-index: -1;
+}
+
+.user-card-horizontal:hover .view-btn::after,
+.btn-back:hover::after {
+  left: 100%; /* วิ่งจากซ้ายไปขวา */
+  transition: 0.5s ease-in-out;
+}
+
+/* 5. Loading Spinner แบบหมุนติ้ว (สำหรับตอนโหลดหน้า Detail) */
+/* วิธีใช้: เปลี่ยน <div>Loading...</div> ใน Code React เป็น <div className="spinner"></div> */
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255, 255, 255, 0.1);
+  border-top: 5px solid #00f2fe;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 6. Typography Glow (ทำให้ตัวหนังสือหัวข้อเรืองแสงนิดๆ) */
+h1, h2, h3 {
+  text-shadow: 0 0 20px rgba(79, 172, 254, 0.3);
+}
+
+/* 7. Card 3D Hover (ขยับการ์ด User ให้ดูลอยๆ) */
+.user-card-horizontal {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Easing แบบเด้งดึ๋ง */
+}
+
+.user-card-horizontal:hover {
+  transform: translateY(-8px) scale(1.02); /* ลอยขึ้น + ขยาย */
+  border: 1px solid #00f2fe; /* เปลี่ยนสีขอบเป็นสีฟ้า */
+  background: rgba(255, 255, 255, 0.15);
+}

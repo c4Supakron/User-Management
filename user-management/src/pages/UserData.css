@@ -1,0 +1,170 @@
+/* --- UserDetail.css --- */
+
+/* 1. Container หลัก จัดกึ่งกลาง */
+.detail-container {
+  max-width: 900px; /* กว้างกว่าหน้า Home นิดหน่อย */
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  color: #e0e0e0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* 2. ปุ่มย้อนกลับ (Back Button) */
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 2rem;
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+  color: #646cff; /* สีม่วงเมื่อเอาเมาส์ชี้ */
+  transform: translateX(-5px); /* ขยับซ้ายนิดนึง */
+}
+
+/* 3. ส่วนหัว (Profile Header) */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 40px;
+  flex-wrap: wrap; /* รองรับมือถือ */
+  padding-bottom: 20px;
+  border-bottom: 1px solid #334155;
+}
+
+/* Avatar วงกลมใหญ่ */
+.avatar-large {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  flex-shrink: 0;
+}
+
+/* ชื่อและ Username */
+.profile-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 800;
+  /* ไล่สีตัวหนังสือ */
+  background: linear-gradient(90deg, #fff, #a5b4fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.username-large {
+  color: #818cf8; /* สีม่วงอ่อน */
+  font-size: 1.2rem;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+/* 4. กล่อง Grid แสดงรายละเอียด (Grid Layout) */
+.detail-card {
+  display: grid;
+  /* จัดคอลัมน์อัตโนมัติ (อย่างน้อยกว้าง 280px) */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* การ์ดย่อยแต่ละส่วน (Contact, Address, Company) */
+.detail-section {
+  background-color: #1e293b; /* สีพื้นหลังการ์ดเข้ม */
+  border-radius: 16px;
+  border: 1px solid #334155;
+  padding: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.detail-section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  border-color: #475569;
+}
+
+/* หัวข้อในการ์ดย่อย */
+.detail-section h3 {
+  color: #cbd5e1;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ข้อความเนื้อหา */
+.detail-section p {
+  margin: 10px 0;
+  color: #94a3b8;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.detail-section strong {
+  color: #e2e8f0; /* สีขาวจางๆ สำหรับหัวข้อ */
+  margin-right: 5px;
+}
+
+/* ลิงก์เว็บไซต์ */
+.detail-section a {
+  color: #38bdf8; /* สีฟ้า */
+  text-decoration: none;
+  border-bottom: 1px dashed #38bdf8;
+}
+
+.detail-section a:hover {
+  border-bottom-style: solid;
+}
+
+/* 5. สถานะ Loading / Error */
+.loading-screen, .error-screen {
+  text-align: center;
+  margin-top: 80px;
+  font-size: 1.5rem;
+  color: #94a3b8;
+  animation: pulse 1.5s infinite;
+}
+
+.error-screen {
+  color: #ef4444; /* สีแดง */
+  animation: none;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+/* 6. Animation Fade In (ค่อยๆ ปรากฏ) */
+.fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 7. Avatar Colors (ชุดสีเดียวกับหน้า Home) */
+.avatar-color-0 { background: linear-gradient(135deg, #f87171, #fca5a5); } /* แดง */
+.avatar-color-1 { background: linear-gradient(135deg, #fbbf24, #fcd34d); } /* เหลือง */
+.avatar-color-2 { background: linear-gradient(135deg, #34d399, #6ee7b7); } /* เขียว */
+.avatar-color-3 { background: linear-gradient(135deg, #60a5fa, #93c5fd); } /* ฟ้า */
+.avatar-color-4 { background: linear-gradient(135deg, #a78bfa, #c4b5fd); } /* ม่วง */
